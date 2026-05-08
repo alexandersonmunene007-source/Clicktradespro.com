@@ -194,3 +194,68 @@ select, input {
     color: var(--text-secondary);
     text-align: right;
 }
+/* Ticker Container styling */
+.ticker-card {
+    padding: 10px !important;
+    overflow: hidden;
+}
+
+.ticker-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    display: flex;
+    justify-content: flex-end; /* Keeps newest digits pushed to the right */
+    background-color: var(--bg-color);
+    border-radius: 6px;
+    padding: 8px 0;
+}
+
+.digit-ticker {
+    display: flex;
+    gap: 8px;
+    padding: 0 10px;
+    align-items: center;
+}
+
+.ticker-placeholder {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+/* Individual Ticker Digit Bubble */
+.ticker-digit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #white;
+    animation: slideIn 0.25s ease-out;
+}
+
+/* Blue for Even, Red-Orange for Odd */
+.digit-even {
+    background-color: #1f6feb;
+    box-shadow: 0 0 8px rgba(31, 111, 235, 0.4);
+}
+
+.digit-odd {
+    background-color: #f77825;
+    box-shadow: 0 0 8px rgba(247, 120, 37, 0.4);
+}
+
+/* Smooth entry animation */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(20px) scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
