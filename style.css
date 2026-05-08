@@ -8,7 +8,7 @@
     flex: 1;
     background-color: var(--bg-color);
     border: 1px solid #30363d;
-    padding: 12px;
+    padding: 10px 10px 40px 10px;
     border-radius: 6px;
     text-align: center;
     font-size: 0.9rem;
