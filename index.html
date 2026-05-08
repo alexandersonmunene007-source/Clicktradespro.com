@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClickTrades - Deriv Digit Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>ClickTrades</h1>
+        <p>Real-Time Digit Analysis Tool</p>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <div class="form-group">
+                <label for="index-select">Select Asset:</label>
+                <select id="index-select">
+                    <option value="R_100">Volatility 100 Index</option>
+                    <option value="1HZ100V">Volatility 100 (1s) Index</option>
+                    <option value="R_75">Volatility 75 Index</option>
+                    <option value="1HZ75V">Volatility 75 (1s) Index</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="tick-count">Ticks to Analyze (e.g., last 100):</label>
+                <input type="number" id="tick-count" value="100" min="10" max="1000">
+            </div>
+
+            <button id="connection-btn" class="btn connect">Connect Live Stream</button>
+        </section>
+
+        <section class="metrics-grid">
+            <div class="metric-card">
+                <h3>Last Tick</h3>
+                <div id="last-price" class="value">0.00</div>
+            </div>
+            <div class="metric-card">
+                <h3>Last Digit</h3>
+                <div id="last-digit" class="value highlighted">0</div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h3>Even vs. Odd Ratio</h3>
+            <div class="ratio-bar-container">
+                <div id="even-bar" class="ratio-bar even">Even: 50%</div>
+                <div id="odd-bar" class="ratio-bar odd">Odd: 50%</div>
+            </div>
+        </section>
+
+        <section class="card">
+                  <section class="card">
+            <h3>Active Streaks</h3>
+            <div class="streak-container">
+                <div class="streak-badge" id="even-odd-streak">Even/Odd Streak: None</div>
+                <div class="streak-badge" id="high-low-streak">High/Low Streak: None</div>
+            </div>
+        </section>
+
+            <h3>Digit Frequency Analysis</h3>
+            <div class="digit-bars" id="digit-bars-container"></div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
